@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: lucid-sita-cbf1e43c6d-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-14394b-coll-18b06dc850364fae9672dab3f90eb835/ # e.g. /infallible-naveen-... lucid-sita-cbf1e43c6d/
+  scaleTargetRef:
+    name: lucid-sita-cbf1e43c6d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: lucid-sita-cbf1e43c6d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
